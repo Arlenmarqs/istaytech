@@ -18,7 +18,7 @@ O objetivo é evoluir gradualmente a aplicação, implementando uma API, banco d
 
 <img width="1889" height="962" alt="tela1" src="https://github.com/user-attachments/assets/4bf9d8d0-a209-4edf-9c5a-ecafd995d3f6" />
 
-\<!-- ![Página inicial da StayTech]\ <img width="1893" height="961" alt="tela2" src="https://github.com/user-attachments/assets/83b21aea-9c0d-4b53-b804-c88151e65f5b" />
+<img width="1893" height="961" alt="tela2" src="https://github.com/user-attachments/assets/83b21aea-9c0d-4b53-b804-c88151e65f5b" />
  -->
 
 ## Funcionalidades
