@@ -1,4 +1,11 @@
 
+function formatarPreco(valor) {
+    return Number(valor).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+    });
+}
+
 async function carregarProdutosCSV(csvUrl) {
     const res = await fetch(csvUrl);
 
@@ -40,7 +47,7 @@ function renderizarProdutos(produtos, containerId) {
         card.innerHTML = `
             <img src="${produto.imagem}" alt="${produto.nome}">
             <h3>${produto.nome}</h3>
-            <p class="preco">R$ ${produto.preco.toFixed(2)}</p>
+            <p class="preco">${formatarPreco(produto.preco)}</p>
             <a href="${produto.link}" class="btn" target="_blank" rel="noopener noreferrer">
                 Ver opções
             </a>
@@ -216,6 +223,7 @@ function atualizarContadorCarrinho() {
 }
 
 atualizarContadorCarrinho();
+
 function renderizarCarrinho() {
     const listaCarrinho = document.getElementById('listaCarrinho');
     const totalCarrinho = document.getElementById('totalCarrinho');
@@ -224,7 +232,7 @@ function renderizarCarrinho() {
 
     if (carrinho.length === 0) {
         listaCarrinho.innerHTML = '<p>Seu carrinho está vazio.</p>';
-        totalCarrinho.textContent = 'R$ 0,00';
+        totalCarrinho.textContent = formatarPreco(0);
         return;
     }
 
@@ -245,15 +253,9 @@ function renderizarCarrinho() {
 
                 <p>Quantidade: ${produto.quantidade}</p>
 
-                <p>Preço: ${produto.preco.toLocaleString('pt-BR', {
-            style: 'currency',
-            currency: 'BRL'
-        })}</p>
+                <p>Preço: ${formatarPreco(produto.preco)}</p>
 
-                <p>Subtotal: ${subtotal.toLocaleString('pt-BR', {
-            style: 'currency',
-            currency: 'BRL'
-        })}</p>
+                <p>Subtotal: ${formatarPreco(subtotal)}</p>
 
                 <button class="btn-remover" data-id="${produto.id}">
                     Remover produto
@@ -264,11 +266,9 @@ function renderizarCarrinho() {
         listaCarrinho.appendChild(item);
     });
 
-    totalCarrinho.textContent = total.toLocaleString('pt-BR', {
-        style: 'currency',
-        currency: 'BRL'
-    });
+    totalCarrinho.textContent = formatarPreco(total);
 }
+
 function removerDoCarrinho(id) {
     carrinho = carrinho.filter(
         produto => produto.id !== String(id)
