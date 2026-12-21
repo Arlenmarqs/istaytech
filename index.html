@@ -28,26 +28,23 @@
         </div>
         <nav>
             <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Loja</a></li>
-                <li><a href="#">Sobre</a></li>
-                <li><a href="#">Blog</a></li>
-                <li><a href="#">Airpods</a></li>
-                <li><a href="#">Apple Watch</a></li>
-                <li><a href="#">Capinhas</a></li>
-                <li><a href="#">Fones de ouvido</a></li>
-                <li><a href="#">Smart Watch</a></li>
-                <li><a href="#">Contato</a></li>
+                <li><a href="#inicio">Home</a></li>
+                <li><a href="#lancamentos">Loja</a></li>
+                <li><a href="#secao-busca" class="link-categoria" data-categoria="airpods">Airpods</a></li>
+                <li><a href="#secao-busca" class="link-categoria" data-categoria="applewatch">Apple Watch</a></li>
+                <li><a href="#secao-busca" class="link-categoria" data-categoria="fone">Fones de ouvido</a></li>
+                <li><a href="#secao-busca" class="link-categoria" data-categoria="smartwatch">Smart Watch</a></li>
+                <li><a href="#contato">Contato</a></li>
             </ul>
         </nav>
     </header>
 
 
-    <section class="hero">
+    <section class="hero" id="inicio">
         <div class="hero-text">
             <span class="tag">SMARTWATCH</span>
             <h1>Aproveite a <br> vida em movimento</h1>
-            <a href="#" class="btn"><i class="fa fa-shopping-cart"></i> Pegar Oferta</a>
+            <a href="lancamentos" class="btn"><i class="fa fa-shopping-cart"></i> Pegar Oferta</a>
         </div>
         <div class="hero-img">
             <img src="img/applewatchnew.png" alt="Smartwatch">
@@ -55,7 +52,7 @@
     </section>
 
     <main>
-        <section class="categorias">
+        <section class="categorias" id="categorias">
             <h2>Categorias</h2>
 
             <div class="grid-categorias">
@@ -90,9 +87,9 @@
             <p id="mensagem-busca"></p>
         </section>
 
-        <section class="produtos">
+        <section class="produtos" id="lancamentos">
             <h2>Lançamentos</h2>
-            <div class="grid-produtos" id="produtos-lancamentos">
+            <div class="grid-produtos" id="produtos-lancamentos"></div>
         </section>
 
         <section class="banner">
@@ -148,7 +145,7 @@
             </div>
 
             <div id="listaCarrinho">
-             
+
             </div>
 
             <div class="rodape-carrinho">
@@ -158,7 +155,7 @@
 
         </div>
     </div>
-    <footer>
+    <footer id="contato">
         <p>&copy; 2026 StayTech. Todos os direitos reservados.</p>
     </footer>
 
