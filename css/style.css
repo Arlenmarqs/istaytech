@@ -473,3 +473,26 @@ footer p {
     margin: 0;
     font-size: 14px;
 }
+#limparFiltro {
+    background-color: #ffffff;
+    color: #6a0dad;
+    border: 2px solid #6a0dad;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#limparFiltro:hover {
+    background-color: #6a0dad;
+    color: #ffffff;
+}
+
+#limparFiltro:active {
+    background-color: #4b0082;
+    border-color: #4b0082;
+}
