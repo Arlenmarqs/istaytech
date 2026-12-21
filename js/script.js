@@ -1,11 +1,11 @@
-
 function formatarPreco(valor) {
     return Number(valor).toLocaleString('pt-BR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
         style: 'currency',
         currency: 'BRL'
     });
 }
-
 async function carregarProdutosCSV(csvUrl) {
     const res = await fetch(csvUrl);
 
@@ -189,6 +189,11 @@ function filtrarProdutos(produtos, termo, categoria) {
 
                 atualizarBusca();
             });
+        }); 
+            document.getElementById('limparFiltro').addEventListener('click', () => {
+            inputBusca.value = '';
+            categoriaSelecionada = null;
+            atualizarBusca();
         });
         document.addEventListener('click', function (event) {
             const botao = event.target.closest('.btn-carrinho');
