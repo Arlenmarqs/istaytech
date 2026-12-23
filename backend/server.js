@@ -19,11 +19,11 @@ app.get('/produtos', async (req, res) => {
   try {
     const resultado = categoria
       ? await pool.query(
-          'SELECT id, nome, preco::float AS preco, categoria FROM produtos WHERE categoria = $1 ORDER BY id',
+          'SELECT id, nome, preco::float AS preco, imagem, link, tipo, categoria FROM produtos WHERE categoria = $1 ORDER BY id',
           [categoria]
         )
       : await pool.query(
-          'SELECT id, nome, preco::float AS preco, categoria FROM produtos ORDER BY id'
+          'SELECT id, nome, preco::float AS preco, imagem, link, tipo, categoria FROM produtos ORDER BY id'
         );
 
     res.json(resultado.rows);
@@ -36,7 +36,7 @@ app.get('/produtos', async (req, res) => {
 app.get('/produtos/:id', async (req, res) => {
   try {
     const resultado = await pool.query(
-      'SELECT id, nome, preco::float AS preco, categoria FROM produtos WHERE id = $1',
+      'SELECT id, nome, preco::float AS preco, imagem, link, tipo, categoria FROM produtos WHERE id = $1',
       [req.params.id]
     );
 
