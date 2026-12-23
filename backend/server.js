@@ -1,38 +1,54 @@
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const { Pool } = require('pg');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-const produtos = [
-  { id: 1, nome: 'Mini Air Dots Sem Fio', preco: 150, categoria: 'airpods' },
-  { id: 2, nome: 'COLMI', preco: 210, categoria: 'smartwatch' },
-  { id: 3, nome: 'Series 5 LTE', preco: 1349, categoria: 'applewatch' }
-];
+const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 
 app.get('/', (req, res) => {
   res.json({ mensagem: 'API StayTech no ar' });
 });
 
-app.get('/produtos', (req, res) => {
+app.get('/produtos', async (req, res) => {
   const { categoria } = req.query;
 
-  if (categoria) {
-    return res.json(produtos.filter(p => p.categoria === categoria));
-  }
+  try {
+    const resultado = categoria
+      ? await pool.query(
+          'SELECT id, nome, preco::float AS preco, categoria FROM produtos WHERE categoria = $1 ORDER BY id',
+          [categoria]
+        )
+      : await pool.query(
+          'SELECT id, nome, preco::float AS preco, categoria FROM produtos ORDER BY id'
+        );
 
-  res.json(produtos);
+    res.json(resultado.rows);
+  } catch (erro) {
+    console.error(erro);
+    res.status(500).json({ erro: 'Erro ao buscar produtos' });
+  }
 });
 
-app.get('/produtos/:id', (req, res) => {
-  const produto = produtos.find(p => p.id === Number(req.params.id));
+app.get('/produtos/:id', async (req, res) => {
+  try {
+    const resultado = await pool.query(
+      'SELECT id, nome, preco::float AS preco, categoria FROM produtos WHERE id = $1',
+      [req.params.id]
+    );
 
-  if (!produto) {
-    return res.status(404).json({ erro: 'Produto não encontrado' });
+    if (resultado.rows.length === 0) {
+      return res.status(404).json({ erro: 'Produto não encontrado' });
+    }
+
+    res.json(resultado.rows[0]);
+  } catch (erro) {
+    console.error(erro);
+    res.status(500).json({ erro: 'Erro ao buscar produto' });
   }
-
-  res.json(produto);
 });
 
 app.listen(3000, () => {
