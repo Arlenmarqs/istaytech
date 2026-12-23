@@ -77,7 +77,16 @@ function filtrarProdutos(produtos, termo, categoria) {
 (async function () {
 
     try {
-        const produtos = await carregarProdutosCSV('dados/produtos.csv');
+        let produtos;
+        try {
+            const res = await fetch('http://localhost:3000/produtos');
+            if (!res.ok) throw new Error('API indisponível');
+            produtos = await res.json();
+            console.log('Produtos carregados da API');
+        } catch {
+            produtos = await carregarProdutosCSV('dados/produtos.csv');
+            console.log('API indisponível, usando CSV');
+        }
         function adicionarAoCarrinho(id) {
             const produto = produtos.find(p => String(p.id) === String(id));
 
@@ -189,8 +198,8 @@ function filtrarProdutos(produtos, termo, categoria) {
 
                 atualizarBusca();
             });
-        }); 
-            document.getElementById('limparFiltro').addEventListener('click', () => {
+        });
+        document.getElementById('limparFiltro').addEventListener('click', () => {
             inputBusca.value = '';
             categoriaSelecionada = null;
             atualizarBusca();
