@@ -496,3 +496,56 @@ footer p {
     background-color: #4b0082;
     border-color: #4b0082;
 }
+#btnEntrar {
+    background-color: #6a0dad;
+    color: #ffffff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#btnEntrar:hover {
+    background-color: #4b0082;
+}
+
+#formLogin {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+#formLogin input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+#formlogin button {
+    background-color: #6a0dad;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#formlogin button:hover {
+    background-color: #4b0082;
+}
+
+#loginErro {
+    color:#d32f2f;
+    font-size: 14px;
+    margin: 0px;
+}
+
+#fecharLogin {
+    cursor: pointer;
+}

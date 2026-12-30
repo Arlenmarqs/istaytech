@@ -293,3 +293,72 @@ function removerDoCarrinho(id) {
     renderizarCarrinho();
 }
 ;
+
+const modalLogin = document.getElementById('modalLogin');
+const btnEntrar = document.getElementById('btnEntrar');
+const fecharLogin = document.getElementById('fecharLogin');
+const formLogin = document.getElementById('formLogin');
+const loginErro = document.getElementById('loginErro');
+
+function atualizarBotaoEntrar() {
+    const usuario = JSON.parse(localStorage.getItem('usuario') || 'null');
+    btnEntrar.textContent = usuario ? `Olá, ${usuario.nome}` : 'Entrar';
+}
+
+btnEntrar.addEventListener('click', () => {
+    const token = localStorage.getItem('token');
+    if (token) {
+        // Já logado: clicar desloga
+        localStorage.removeItem('token');
+        localStorage.removeItem('usuario');
+        atualizarBotaoEntrar();
+        return;
+    }
+    loginErro.hidden = true;
+    modalLogin.style.display = 'flex';
+});
+
+fecharLogin.addEventListener('click', () => {
+    modalLogin.style.display = 'none';
+});
+
+modalLogin.addEventListener('click', (evento) => {
+    if (evento.target === modalLogin) {
+        modalLogin.style.display = 'none';
+    }
+});
+
+formLogin.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+
+    const email = document.getElementById('loginEmail').value.trim();
+    const senha = document.getElementById('loginSenha').value;
+
+    try {
+        const res = await fetch('http://localhost:3000/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, senha })
+        });
+
+        const dados = await res.json();
+
+        if (!res.ok) {
+            loginErro.textContent = dados.erro || 'Erro ao fazer login';
+            loginErro.hidden = false;
+            return;
+        }
+
+        localStorage.setItem('token', dados.token);
+        localStorage.setItem('usuario', JSON.stringify(dados.usuario));
+
+        modalLogin.style.display = 'none';
+        formLogin.reset();
+        atualizarBotaoEntrar();
+    } catch {
+        loginErro.textContent = 'Servidor indisponível. O backend tá rodando?';
+        loginErro.hidden = false;
+    }
+});
+
+atualizarBotaoEntrar();

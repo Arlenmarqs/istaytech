@@ -24,6 +24,7 @@
                     <i class="fa fa-shopping-cart" id="iconeCarrinho"></i>
                     <span id="contadorCarrinho">0</span>
                 </div>
+                <button id="btnEntrar" type="button">Entrar</button>
             </div>
         </div>
         <nav>
@@ -39,6 +40,25 @@
         </nav>
     </header>
 
+    <div class="modal-carrinho" id="modalLogin">
+        <div class="conteudo-carrinho">
+
+            <div class="cabecalho-carrinho">
+                <h2>Entrar na StayTech</h2>
+                <span id="fecharLogin">&times;</span>
+            </div>
+
+            <form id="formLogin">
+                <input type="email" id="loginEmail" placeholder="Seu email" required>
+                <input type="password" id="loginSenha" placeholder="Sua senha" required>
+                <p id="loginErro" hidden></p>
+                <button type="submit">Entrar</button>
+            </form>
+
+            <p>Não tem conta? <a href="#" id="linkCadastro">Cadastre-se</a></p>
+
+        </div>
+    </div>
 
     <section class="hero" id="inicio">
         <div class="hero-text">
